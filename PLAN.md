@@ -51,3 +51,4 @@ Relaciones: un caso tiene muchas pruebas; un agente es responsable de muchas pru
 | `populate` en las pruebas | La tabla muestra el código del caso y el nombre del agente sin peticiones extra |
 | Fechas sin hora mostradas en UTC | Evita que aparezca el día anterior en zonas horarias por detrás de UTC |
 | Pestañas sin React Router | Solo hay una pantalla por entidad; no hace falta navegación por URL |
+| Estética de Windows XP clásico (XP.css, tema Luna) | La app se presenta como el programa de escritorio de una comisaría de principios de los 2000. Se probaron Windows 98 y un tema rosa antes de quedarse con XP original |

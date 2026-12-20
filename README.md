@@ -8,6 +8,16 @@ Es la PEC con IA: una app independiente del proyecto final, desarrollada con apo
 - Frontend desplegado: https://expediente98-web.vercel.app
 - API desplegada: https://expediente98.vercel.app (por ejemplo, https://expediente98.vercel.app/api/casos)
 
+## De qué trata la app
+
+Comisaría 98 es el programa interno con el que la comisaría del universo de Expediente Abierto lleva el día a día de su departamento de investigación. Funciona como un archivo de trabajo:
+
+- Cada **caso** abierto (El Caso Niebla, El Último Telegrama, Las Doce Campanadas...) tiene su expediente con código, lugar, prioridad y estado.
+- Los **agentes** del departamento están registrados con su placa, rango y especialidad, y se puede saber quién sigue en activo.
+- Todo lo que se recoge en una investigación entra en el **almacén de pruebas** con su etiqueta y su estantería. Cada prueba queda ligada al caso al que pertenece y al agente que responde de ella.
+
+La idea es que la app parezca un programa que de verdad se usaría en una comisaría de principios de los 2000. Por eso tiene aspecto de aplicación de escritorio de Windows XP y no de página web moderna.
+
 ## Funcionalidades
 
 - **Casos**: código `EXP-0000`, título, descripción, lugar, fecha de apertura, prioridad y estado.
@@ -24,6 +34,19 @@ Es la PEC con IA: una app independiente del proyecto final, desarrollada con apo
 | Backend | Node.js, Express 5, MongoDB Atlas, Mongoose, dotenv, cors |
 | Frontend | React 19, Vite, Tailwind CSS 4, XP.css |
 | Despliegue | Vercel (dos proyectos: `backend` y `frontend`) |
+
+## Estética
+
+La interfaz imita una aplicación de Windows XP con el tema Luna original, lo más fiel posible a cómo se veía el sistema:
+
+- **Ventanas de XP** (librería XP.css): marco y barras de título azules con esquinas redondeadas arriba, fondo beige, botones redondeados y pestañas de XP.
+- **Escritorio**: colinas verdes y cielo azul con nubes, al estilo del fondo clásico de XP. Está dibujado con degradados de CSS; no es la fotografía original.
+- **Barra de tareas**: botón verde de "inicio", un botón con la ventana abierta y un reloj con la hora real.
+- **Botones de la ventana que funcionan**: minimizar oculta la ventana y se recupera desde la barra de tareas; maximizar la extiende a toda la pantalla. Las ventanas de formulario y de listado también se pueden plegar, sin perder lo que se estaba escribiendo.
+- **Listados como la vista "Detalles" del explorador de XP**, con la fila seleccionada en azul.
+- **Icono propio** (una lupa) en la pestaña del navegador, la barra de título y la barra de tareas.
+
+Los estilos que XP.css no trae (tabla, barra de tareas, escritorio y campos de búsqueda y fecha) están en `frontend/src/index.css`.
 
 ## Estructura
 
@@ -158,6 +181,7 @@ Están recogidos con más detalle en [SKILLS.md](SKILLS.md). Los principales fue
 2. "Puede ser mezcla para subir casos y registro de agentes y con su almacén de pruebas", y después "piensa esta PEC como una independiente".
 3. Mantener las convenciones de mis PEC anteriores: Express 5, respuestas `{ ok, mensaje, data }`, estilo Windows 98, código limpio sin emojis y con comentarios breves.
 4. En Claude Code: "¿Puedes mirar el proyecto que subí?" (revisión) y, con el enunciado pegado, "¿Puedes mejorar y hacer todo para este?".
+5. Para la estética: "No me gusta mucho cómo se ve, tiene esa letra grande... que se vea más lindo con un toque rosa", después "Mejor estilo XP" y por último "Déjalo con su estilo original, no rosa, el fondo del XP y todo lo clásico, que sea muy fiel a la realidad".
 
 ### Qué generó la IA
 
@@ -188,11 +212,33 @@ En la segunda revisión, al instalar el proyecto de verdad, aparecieron errores 
 
 ### Decisiones propias
 
-- Mantener la app en el universo de Expediente Abierto, pero como proyecto independiente.
-- Tres entidades relacionadas en lugar de una sola, para practicar referencias entre colecciones.
-- Un CRUD genérico en backend y frontend para no repetir el mismo código tres veces.
-- Prohibir el borrado de casos y agentes con pruebas en vez de borrar en cascada.
-- Cambiar el aspecto: primero un tema rosa sobre 98.css (98.css da a los `h1` y `h2` un tamaño de `5rem` y `2.5rem`, y las barras de título salían enormes) y después el estilo Windows XP clásico con XP.css: escritorio con colinas, barra de tareas con reloj y botones de minimizar y maximizar que funcionan (al minimizar se oculta la ventana sin desmontarla, para no perder lo escrito en el formulario). XP.css hace las pestañas con `<button>`, lo que además arregla de raíz el problema del clic en las pestañas.
+**Sobre la idea**
+
+- Ambientar la app en el universo de Expediente Abierto, pero como un proyecto independiente del proyecto final.
+- Tener tres entidades relacionadas (casos, agentes y pruebas) en vez de una sola, para practicar referencias entre colecciones.
+
+**Sobre el código**
+
+- Un CRUD genérico en backend y frontend, para no repetir el mismo código tres veces.
+- Prohibir el borrado de casos y agentes con pruebas (409) en vez de borrar en cascada, para no perder pruebas sin querer.
+- Pedir una segunda revisión del proyecto con otra herramienta (Claude Code) antes de entregar, en vez de dar por bueno lo que decía la primera. Esa revisión encontró errores reales que se explican arriba.
+
+**Sobre la estética**
+
+Llegué al aspecto final en tres pasos:
+
+1. **Windows 98 (98.css)**: era el estilo de partida, pero no me gustaba cómo se veía. Las barras de título tenían una letra enorme, porque 98.css da a los `h1` y `h2` un tamaño de `5rem` y `2.5rem`.
+2. **Windows 98 en rosa**: pedí un toque rosa y se corrigió el tamaño de los títulos.
+3. **Windows XP en rosa y después XP clásico**: preferí el estilo de Windows XP. Primero lo probé en rosa, pero lo descarté y pedí el tema Luna original con su fondo, lo más fiel posible a la realidad. Es el que se queda.
+
+Con XP.css las pestañas pasaron a ser `<button>`, lo que arregló del todo el problema del clic en las pestañas. Al añadir los botones de minimizar se decidió ocultar las ventanas en lugar de desmontarlas, para que no se pierda lo que se está escribiendo en el formulario. El botón de cerrar no se incluyó porque cerrar la única ventana dejaría la página vacía.
+
+**Sobre el despliegue**
+
+- MongoDB Atlas con Network Access abierto (`0.0.0.0/0`), porque Vercel no tiene una IP fija.
+- Dos proyectos de Vercel, uno para la API y otro para la web, desde el mismo repositorio.
+- La URL de la API está en `frontend/.env.production` dentro del repositorio. No es un dato secreto (el navegador la necesita) y Vercel no dejaba guardar una variable `VITE_` como secreta.
+- La app es pública y no tiene login, como se decidió en el plan. Si alguien deja datos raros, se restauran con `npm run seed`.
 
 ## Reflexión
 

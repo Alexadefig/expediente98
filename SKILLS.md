@@ -75,3 +75,16 @@ Lo que le pedí a la IA, cómo lo pedí y qué técnica reutilizable sale de cad
 > Escribe pruebas de la API con `node:test` y `mongodb-memory-server`. Cubre el caso correcto de cada operación y los errores: 400 de validación, id no válido, 404, código duplicado (409) y borrado bloqueado (409).
 
 **Resultado:** `backend/tests/api.test.js` con 15 pruebas (`npm test`). La primera ejecución encontró el error 500 al crear.
+
+## 9. Iterar la estética mirando el resultado
+
+**Técnica:** decir qué no me gusta de lo que veo y pedir cambios en pasos cortos, en vez de describir todo el diseño de golpe. Cada versión se publicaba y la revisaba en el navegador antes de pedir la siguiente.
+
+**Prompts usados:**
+> No me gusta mucho cómo se ve, tiene esa letra grande. Que se vea más lindo con un toque rosa.
+
+> Mejor estilo XP.
+
+> Déjalo con su estilo original, no rosa, el fondo del XP y todo lo clásico. Que sea muy fiel a la realidad.
+
+**Resultado:** 98.css → 98.css rosa → XP.css rosa → XP.css clásico. Por el camino salió la causa de la letra grande (98.css da 5rem a los `h1`) y dos errores de la IA al añadir los botones de ventana: minimizar borraba lo escrito en el formulario y en la fila seleccionada no se leían los botones. Los dos se corrigieron antes de publicar.
