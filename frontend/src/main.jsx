@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "98.css";
+import "xp.css/dist/XP.css";
 import "./index.css";
 import App from "./App.jsx";
 

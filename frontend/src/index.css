@@ -1,25 +1,17 @@
 @import "tailwindcss";
 
-/* Tema rosa sobre 98.css. Estas reglas no están en una capa (@layer), así que
-   ganan a las de 98.css sin necesidad de !important. */
+/* Tema "XP rosa" sobre XP.css. Estas reglas no están en una capa (@layer),
+   así que ganan a las de XP.css sin necesidad de !important. */
 :root {
-  --rosa-escritorio: #f6cfe0;
-  --rosa-cara: #f4e3eb; /* fondo de ventanas y botones (en 98.css, "silver") */
-  --rosa-luz: #fff8fb;
-  --rosa-medio: #e9c9d7;
-  --rosa-sombra: #b98aa0;
-  --rosa-borde: #4a2233;
-  --rosa-fuerte: #c2185b;
-  --rosa-claro: #f48fb1;
+  --rosa-oscuro: #8c1048;
+  --rosa-borde: #b8145c;
+  --rosa: #e0287a;
+  --rosa-vivo: #f0408e;
+  --rosa-claro: #ff8ec0;
+  --rosa-suave: #fde4ef;
+  --rosa-linea: #d9a3bb;
   --rosa-seleccion: #d63f7c;
-
-  /* Relieve de Windows 98 con los tonos rosas */
-  --relieve-saliente: inset -1px -1px var(--rosa-borde), inset 1px 1px var(--rosa-luz),
-    inset -2px -2px var(--rosa-sombra), inset 2px 2px var(--rosa-medio);
-  --relieve-ventana: inset -1px -1px var(--rosa-borde), inset 1px 1px var(--rosa-medio),
-    inset -2px -2px var(--rosa-sombra), inset 2px 2px var(--rosa-luz);
-  --relieve-hundido: inset -1px -1px var(--rosa-luz), inset 1px 1px var(--rosa-sombra),
-    inset -2px -2px var(--rosa-medio), inset 2px 2px var(--rosa-borde);
+  --texto: #3a1024;
 }
 
 ::selection {
@@ -27,169 +19,225 @@
   color: #fff;
 }
 
-/* Escritorio con un punteado suave */
+/* Escritorio: cielo rosa con un brillo suave */
 .escritorio {
-  background-color: var(--rosa-escritorio);
-  background-image: radial-gradient(#eab3cb 1px, transparent 1px);
-  background-size: 14px 14px;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.55), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, #f7b6d2, transparent 60%),
+    linear-gradient(180deg, #f9c9dd 0%, #f6d9e8 55%, #efc1d8 100%);
+  background-attachment: fixed;
 }
 
+/* Ventanas con el marco de Windows XP, en rosa en vez de azul */
 .window {
-  background: var(--rosa-cara);
-  box-shadow: var(--relieve-ventana);
+  box-shadow:
+    inset -1px -1px var(--rosa-oscuro),
+    inset 1px 1px var(--rosa-borde),
+    inset -2px -2px #a8124f,
+    inset 2px 2px #ec5b98,
+    inset -3px -3px #c81d66,
+    inset 3px 3px #e64a8a;
 }
 
-/* Sombra que da profundidad a la ventana principal sobre el escritorio */
 .ventana-principal {
-  box-shadow: var(--relieve-ventana), 6px 6px 0 rgb(74 34 51 / 0.18);
+  box-shadow:
+    inset -1px -1px var(--rosa-oscuro),
+    inset 1px 1px var(--rosa-borde),
+    inset -2px -2px #a8124f,
+    inset 2px 2px #ec5b98,
+    inset -3px -3px #c81d66,
+    inset 3px 3px #e64a8a,
+    0 10px 30px rgb(140 16 72 / 0.25);
 }
 
 .title-bar {
-  background: linear-gradient(90deg, var(--rosa-fuerte), var(--rosa-claro));
-  padding: 4px 4px 4px 5px;
+  background: linear-gradient(
+    180deg,
+    var(--rosa-claro),
+    var(--rosa) 8%,
+    #e02a7c 40%,
+    var(--rosa-vivo) 88%,
+    var(--rosa-vivo) 93%,
+    #e8357f 95%,
+    var(--rosa-borde) 96%,
+    var(--rosa-borde)
+  );
+  border-top-color: var(--rosa-borde);
+  border-left-color: var(--rosa-borde);
+  border-right-color: var(--rosa-borde);
 }
 
-/* 98.css da a h1 y h2 un tamaño de 5rem y 2.5rem; en las barras de título
+/* XP.css da a h1 y h2 un tamaño de 5rem y 2.5rem; en las barras de título
    se quiere el tamaño de una ventana normal */
 .title-bar-text {
-  font-size: 12px;
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 13px;
   margin: 0;
   display: flex;
   align-items: center;
   gap: 6px;
-  text-shadow: 1px 1px 0 rgb(74 34 51 / 0.35);
+  text-shadow: 1px 1px var(--rosa-oscuro);
+}
+
+.ventana-principal > .title-bar {
+  min-height: 30px;
 }
 
 .ventana-principal > .title-bar .title-bar-text {
-  font-size: 13px;
+  font-size: 14px;
 }
 
-button,
-input[type="submit"],
-input[type="reset"] {
-  background: var(--rosa-cara);
-  box-shadow: var(--relieve-saliente);
-}
-
-button:not(:disabled):active {
-  box-shadow: var(--relieve-hundido);
+/* Botones: los de XP, con el borde y el brillo en rosa */
+button {
+  border-color: var(--rosa-oscuro);
+  color: var(--texto);
 }
 
 button:not(:disabled):hover {
-  background: #fbeef4;
+  box-shadow:
+    inset -1px 1px #ffe3f0,
+    inset 1px 2px #ffb3d4,
+    inset -2px 2px #ff8ec0,
+    inset 2px -2px #e64a8a;
 }
 
-button:focus-visible {
-  outline: 1px dotted var(--rosa-borde);
-  outline-offset: -4px;
+button:focus,
+button.focused {
+  box-shadow:
+    inset -1px 1px #ffe3f0,
+    inset 1px 2px #f7b6d2,
+    inset -2px 2px #fbd0e3,
+    inset 1px -1px #ec8ab5,
+    inset 2px -2px #ec8ab5;
 }
 
 /* Botón principal de los formularios */
 button[type="submit"] {
-  background: var(--rosa-claro);
-  color: transparent;
-  text-shadow: 0 0 #3a1024;
+  background: linear-gradient(180deg, #fff1f7, #ffc2dc 86%, #f59cc3);
   font-weight: 700;
 }
 
-button[type="submit"]:not(:disabled):hover {
-  background: #f7a8c4;
-}
-
-/* Campos: 98.css no da estilo a los de fecha */
+/* Campos de texto: 98/XP.css no dan estilo a los de búsqueda ni de fecha */
 input[type="text"],
 input[type="email"],
 input[type="search"],
 input[type="date"],
 select,
 textarea {
+  border: 1px solid var(--rosa-linea);
   background-color: #fff;
-  box-shadow: var(--relieve-hundido);
+  box-sizing: border-box;
+  border-radius: 0;
 }
 
+input[type="search"],
 input[type="date"] {
-  box-sizing: border-box;
-  height: 21px;
+  height: 23px;
   padding: 3px 4px;
   font-family: "Pixelated MS Sans Serif", Arial;
   font-size: 11px;
+}
+
+textarea {
+  box-shadow: none;
+}
+
+input:focus,
+textarea:focus {
+  outline: 1px solid var(--rosa-seleccion);
+  outline-offset: -1px;
 }
 
 select:focus {
   background-color: var(--rosa-seleccion);
 }
 
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="search"]:focus,
-input[type="date"]:focus,
-textarea:focus {
-  outline: 1px solid var(--rosa-seleccion);
-  outline-offset: -3px;
+/* Pestañas: la línea naranja de XP pasa a rosa */
+menu[role="tablist"] button {
+  border-color: var(--rosa-linea);
+  border-bottom: none;
+  padding: 2px 14px 4px;
 }
 
-/* Pestañas */
-menu[role="tablist"] > li {
-  background: #ead2dd;
-  box-shadow: inset -1px 0 var(--rosa-borde), inset 1px 1px var(--rosa-medio),
-    inset -2px 0 var(--rosa-sombra), inset 2px 2px var(--rosa-luz);
-  cursor: pointer;
+menu[role="tablist"] button:hover,
+menu[role="tablist"] button[aria-selected="true"] {
+  border-top: 1px solid var(--rosa);
+  box-shadow: inset 0 2px var(--rosa-claro);
 }
 
-menu[role="tablist"] > li[aria-selected="true"] {
-  background-color: var(--rosa-cara);
-}
-
-menu[role="tablist"] > li[aria-selected="true"] > a {
+menu[role="tablist"] button[aria-selected="true"] {
   font-weight: 700;
 }
 
-menu[role="tablist"] > li > a {
-  color: var(--rosa-borde);
-  padding: 0 4px;
+[role="tabpanel"] {
+  border-color: var(--rosa-linea);
 }
 
-/* Tabla */
+/* Tabla con el aspecto de las listas de Windows XP (XP.css no trae tablas) */
 .sunken-panel {
-  box-shadow: var(--relieve-hundido);
+  border: 1px solid var(--rosa-linea);
+  background: #fff;
 }
 
-table > thead > tr > * {
-  background: var(--rosa-cara);
-  box-shadow: var(--relieve-saliente);
-  height: 20px;
-  font-weight: 700;
+.sunken-panel table {
+  border-collapse: collapse;
+  font-size: 11px;
 }
 
-table > tbody > tr:nth-child(even) {
-  background-color: #fdf3f7;
+.sunken-panel thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 22px;
+  padding: 0 8px;
+  text-align: left;
+  font-weight: 400;
+  color: var(--texto);
+  background: linear-gradient(180deg, #fff, #f7eef2 70%, #efe0e8);
+  border-right: 1px solid #ead2dd;
+  border-bottom: 3px solid #f3c2d7;
 }
 
-table.interactive > tbody > tr:hover {
-  background-color: #fbe0ec;
+.sunken-panel tbody td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #f6e8ee;
 }
 
-table > tbody > tr.highlighted,
-table.interactive > tbody > tr.highlighted:hover {
+.sunken-panel tbody tr:hover {
+  background-color: var(--rosa-suave);
+}
+
+.sunken-panel tbody tr.highlighted,
+.sunken-panel tbody tr.highlighted:hover {
   background-color: var(--rosa-seleccion);
   color: #fff;
 }
 
-table > tbody td {
-  padding: 3px 6px;
+.sunken-panel td button {
+  min-height: 21px;
 }
 
 .status-bar-field {
-  box-shadow: inset -1px -1px var(--rosa-luz), inset 1px 1px var(--rosa-sombra);
-  color: var(--rosa-borde);
+  color: var(--texto);
 }
 
 /* Barras de desplazamiento */
 ::-webkit-scrollbar-thumb {
-  background-color: var(--rosa-cara);
-  box-shadow: var(--relieve-saliente);
+  background: linear-gradient(90deg, #fbe0ec, #f5bcd5);
+  border: 1px solid var(--rosa-linea);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #f7e8ef;
+  background-color: #fdf3f7;
+}
+
+/* Flecha de los desplegables: la de XP.css es una imagen azul, esta es rosa */
+select,
+select:hover,
+select:active {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='17' viewBox='0 0 15 17'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe3f0'/%3E%3Cstop offset='1' stop-color='%23f59cc3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='.5' y='.5' width='14' height='16' rx='2' fill='url(%23g)' stroke='%23e6a3c2'/%3E%3Cpath d='M4 7l3.5 3.5L11 7' fill='none' stroke='%238c1048' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: top 2px right 2px;
+  background-repeat: no-repeat;
+  background-size: 15px 17px;
 }

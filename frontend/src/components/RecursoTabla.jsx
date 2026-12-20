@@ -1,4 +1,4 @@
-// Tabla genérica con estilo de Windows 98. Las columnas vienen de config/recursos.js
+// Tabla genérica con aspecto de lista de Windows XP (estilos en index.css). Las columnas vienen de config/recursos.js
 function RecursoTabla({ columnas, items, seleccionadoId, onEditar, onEliminar }) {
   return (
     <div className="sunken-panel max-h-[60vh] overflow-auto">

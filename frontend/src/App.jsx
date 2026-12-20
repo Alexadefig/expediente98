@@ -25,28 +25,23 @@ function App() {
         </div>
 
         <div className="window-body">
-          {/* Pestañas de 98.css */}
+          {/* Pestañas de XP.css: cada una es un botón, así responde al clic en toda su superficie */}
           <menu role="tablist">
             {PESTANAS.map((pestana) => (
-              // El clic se recoge en toda la pestaña, no solo en el texto
-              <li
+              <button
                 key={pestana.id}
+                type="button"
                 role="tab"
                 aria-selected={pestana.id === activa}
-                onClick={(event) => {
-                  event.preventDefault();
-                  setActiva(pestana.id);
-                }}
+                onClick={() => setActiva(pestana.id)}
               >
-                <a href={`#${pestana.id}`}>{pestana.texto}</a>
-              </li>
+                {pestana.texto}
+              </button>
             ))}
           </menu>
 
-          <div className="window" role="tabpanel">
-            <div className="window-body">
-              <Pagina onAviso={setAviso} />
-            </div>
+          <div role="tabpanel">
+            <Pagina onAviso={setAviso} />
           </div>
         </div>
 

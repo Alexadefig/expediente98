@@ -1,4 +1,4 @@
-// Ventana de Windows 98 reutilizable (estilos de 98.css)
+// Ventana de Windows XP reutilizable (estilos de XP.css y tema rosa de index.css)
 function Ventana({ titulo, children, estado, className = "" }) {
   return (
     <section className={`window ${className}`}>

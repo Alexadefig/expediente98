@@ -35,6 +35,7 @@ Estados: **Hecho** · **En curso** · **Pendiente**
 | Selects de caso y agente en el formulario de pruebas | Hecho |
 | Búsqueda en el listado | Hecho |
 | Tema rosa sobre 98.css, títulos de ventana a tamaño normal e icono propio | Hecho |
+| Cambio a estilo Windows XP (XP.css) con tema rosa y tabla tipo lista de XP | Hecho |
 | `npm run lint` y `npm run build` sin errores | Hecho |
 | Prueba completa en el navegador con Atlas (crear, editar, eliminar y errores en las tres pestañas) | Pendiente |
 

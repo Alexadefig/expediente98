@@ -9,7 +9,7 @@ Comisaría 98: CRUD de casos, agentes y pruebas del universo de Expediente Abier
 ## Stack
 
 - Backend: Node.js 18+, Express 5, Mongoose 8, MongoDB Atlas, CommonJS (`require`).
-- Frontend: React 19, Vite, JavaScript (`.jsx`, sin TypeScript), Tailwind CSS 4, 98.css.
+- Frontend: React 19, Vite, JavaScript (`.jsx`, sin TypeScript), Tailwind CSS 4, XP.css (con un tema rosa propio en `src/index.css`).
 - Despliegue: Vercel, un proyecto por carpeta.
 
 ## Comandos
