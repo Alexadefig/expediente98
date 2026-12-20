@@ -57,10 +57,11 @@ Estados: **Hecho** · **En curso** · **Pendiente**
 | Tarea | Estado |
 |---|---|
 | Instalar dependencias | Hecho |
-| Probar con MongoDB Atlas real (`.env` con `MONGODB_URI` y `npm run seed`) | Pendiente |
+| Probar con MongoDB Atlas real (`.env` con `MONGODB_URI` y `npm run seed`) | Hecho |
 | Revisar y entender todo el código | Pendiente |
 | Repositorio git local con commits | Hecho |
 | Subir a GitHub | Hecho |
-| Desplegar backend y frontend en Vercel | Pendiente |
+| Desplegar el backend en Vercel y probar crear, editar, borrar y el 409 en producción | Hecho |
+| Desplegar el frontend en Vercel | Pendiente |
 | Poner las URLs en el README | Pendiente |
 | Escribir la reflexión personal en el README | Pendiente |

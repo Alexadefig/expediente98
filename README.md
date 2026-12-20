@@ -6,7 +6,7 @@ Es la PEC con IA: una app independiente del proyecto final, desarrollada con apo
 
 - Repositorio: https://github.com/Alexadefig/expediente98
 - Frontend desplegado: `PENDIENTE: URL de Vercel del frontend`
-- API desplegada: `PENDIENTE: URL de Vercel del backend`
+- API desplegada: https://expediente98.vercel.app (por ejemplo, https://expediente98.vercel.app/api/casos)
 
 ## Funcionalidades
 
