@@ -66,4 +66,4 @@ Estados: **Hecho** · **En curso** · **Pendiente**
 | Desplegar el backend en Vercel y probar crear, editar, borrar y el 409 en producción | Hecho |
 | Desplegar el frontend en Vercel | Hecho |
 | Poner las URLs en el README | Hecho |
-| Escribir la reflexión personal en el README (faltan las preguntas 5 y 6) | En curso |
+| Escribir la reflexión personal en el README | Hecho |

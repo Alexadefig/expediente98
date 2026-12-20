@@ -257,7 +257,7 @@ El que más me marcó fue un error 404 al conectar la web con la API después de
 Las decisiones principales fueron mías: el objetivo de la app, la estructura con tres entidades y la estética, que fui cambiando hasta quedarme con el estilo Windows XP. La IA es muy amable y siempre intenta ayudar, pero a veces escribe más código del necesario, cuando se podría hacer lo mismo con menos.
 
 **¿Qué entendiste mejor al revisar el código?**
-`PENDIENTE`
+Que la IA organiza el proyecto de una forma distinta a la que yo estaba acostumbrada. Al revisarlo entendí otra manera de ordenar el código: por ejemplo, un único controlador y un único formulario genéricos que sirven para las tres entidades, en lugar de repetir lo mismo para cada una.
 
 **¿Volverías a usar IA para una aplicación similar? ¿Por qué?**
-`PENDIENTE`
+Sí, totalmente. Sobre todo para gestionar el proyecto y para probar distintas estéticas y bibliotecas: en poco tiempo pude ver la app con 98.css, en rosa y con XP.css, y quedarme con la que más me gustaba.
