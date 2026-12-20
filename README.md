@@ -1,6 +1,6 @@
 # Comisaría 98
 
-Mini aplicación fullstack para gestionar el departamento de investigación del universo de **Expediente Abierto**: los **casos**, los **agentes** y el **almacén de pruebas**. Tiene un CRUD completo de las tres entidades, con aspecto de programa de Windows XP en rosa.
+Mini aplicación fullstack para gestionar el departamento de investigación del universo de **Expediente Abierto**: los **casos**, los **agentes** y el **almacén de pruebas**. Tiene un CRUD completo de las tres entidades, con aspecto de programa de Windows XP (tema Luna).
 
 Es la PEC con IA: una app independiente del proyecto final, desarrollada con apoyo de una herramienta de IA y revisada y probada por mí.
 
@@ -192,7 +192,7 @@ En la segunda revisión, al instalar el proyecto de verdad, aparecieron errores 
 - Tres entidades relacionadas en lugar de una sola, para practicar referencias entre colecciones.
 - Un CRUD genérico en backend y frontend para no repetir el mismo código tres veces.
 - Prohibir el borrado de casos y agentes con pruebas en vez de borrar en cascada.
-- Cambiar el aspecto: primero un tema rosa sobre 98.css (98.css da a los `h1` y `h2` un tamaño de `5rem` y `2.5rem`, y las barras de título salían enormes) y después el estilo Windows XP con XP.css, también en rosa. XP.css hace las pestañas con `<button>`, lo que además arregla de raíz el problema del clic en las pestañas.
+- Cambiar el aspecto: primero un tema rosa sobre 98.css (98.css da a los `h1` y `h2` un tamaño de `5rem` y `2.5rem`, y las barras de título salían enormes) y después el estilo Windows XP clásico con XP.css: escritorio con colinas, barra de tareas con reloj y botones de minimizar y maximizar que funcionan (al minimizar se oculta la ventana sin desmontarla, para no perder lo escrito en el formulario). XP.css hace las pestañas con `<button>`, lo que además arregla de raíz el problema del clic en las pestañas.
 
 ## Reflexión
 

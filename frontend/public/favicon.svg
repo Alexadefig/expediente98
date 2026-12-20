@@ -1,9 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <!-- Lupa en estilo píxel para el icono de la pestaña y la barra de título -->
-  <path fill="#4a2233" d="M4 1h5v1h2v1h1v2h1v5h-1v2h-1v-1h-1v1H9v1H4v-1H2v-1H1V9H0V4h1V2h1V1h2z"/>
-  <path fill="#fff8fb" d="M4 2h5v1h2v2h1v4h-1v2H9v1H4v-1H2V9H1V4h1V3h2z"/>
-  <path fill="#f9c6da" d="M5 3h3v1h2v1h1v3h-1v2H8v1H5v-1H3V8H2V5h1V4h2z"/>
-  <path fill="#fff" d="M4 4h2v1H5v1H4z"/>
-  <path fill="#c2185b" d="M11 11h1v1h1v1h1v1h1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h1z"/>
-  <path fill="#4a2233" d="M15 14h1v1h-1zM14 16h1v-1h-1z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Lupa para el icono de la pestaña, la barra de título y la barra de tareas -->
+  <defs>
+    <radialGradient id="cristal" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#bfe0ff"/>
+      <stop offset="1" stop-color="#4f8fd8"/>
+    </radialGradient>
+    <linearGradient id="mango" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c58a3c"/>
+      <stop offset="1" stop-color="#7a4a14"/>
+    </linearGradient>
+  </defs>
+  <path d="M9.6 10.4l1.4-1.4 4.4 4.4a1 1 0 0 1 0 1.4l-.1.1a1 1 0 0 1-1.4 0z" fill="url(#mango)" stroke="#4d2c08" stroke-width=".6"/>
+  <circle cx="6.2" cy="6.2" r="5.2" fill="#d9d9d9" stroke="#55606e" stroke-width=".9"/>
+  <circle cx="6.2" cy="6.2" r="3.9" fill="url(#cristal)" stroke="#8a96a5" stroke-width=".5"/>
+  <ellipse cx="4.9" cy="4.6" rx="1.4" ry=".8" fill="#fff" opacity=".85" transform="rotate(-35 4.9 4.6)"/>
 </svg>

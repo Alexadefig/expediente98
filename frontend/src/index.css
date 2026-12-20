@@ -1,181 +1,85 @@
 @import "tailwindcss";
 
-/* Tema "XP rosa" sobre XP.css. Estas reglas no están en una capa (@layer),
-   así que ganan a las de XP.css sin necesidad de !important. */
-:root {
-  --rosa-oscuro: #8c1048;
-  --rosa-borde: #b8145c;
-  --rosa: #e0287a;
-  --rosa-vivo: #f0408e;
-  --rosa-claro: #ff8ec0;
-  --rosa-suave: #fde4ef;
-  --rosa-linea: #d9a3bb;
-  --rosa-seleccion: #d63f7c;
-  --texto: #3a1024;
-}
+/* Ajustes sobre XP.css. Estas reglas no están en una capa (@layer), así que
+   ganan a las de XP.css sin !important. Los colores son los del tema Luna. */
 
-::selection {
-  background: var(--rosa-seleccion);
-  color: #fff;
-}
-
-/* Escritorio: cielo rosa con un brillo suave */
+/* Escritorio: colina verde y cielo azul con nubes, al estilo del fondo de XP
+   (dibujado con CSS, no es la fotografía original) */
 .escritorio {
+  min-height: 100vh;
+  padding-bottom: 30px; /* espacio para la barra de tareas */
   background:
-    radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.55), transparent 55%),
-    radial-gradient(ellipse at 90% 100%, #f7b6d2, transparent 60%),
-    linear-gradient(180deg, #f9c9dd 0%, #f6d9e8 55%, #efc1d8 100%);
+    radial-gradient(ellipse 60% 18% at 18% 20%, rgb(255 255 255 / 0.85), transparent 70%),
+    radial-gradient(ellipse 40% 12% at 30% 14%, rgb(255 255 255 / 0.7), transparent 70%),
+    radial-gradient(ellipse 50% 14% at 78% 26%, rgb(255 255 255 / 0.75), transparent 70%),
+    radial-gradient(ellipse 30% 9% at 88% 18%, rgb(255 255 255 / 0.6), transparent 70%),
+    radial-gradient(ellipse 140% 55% at 35% 108%, #6fae2c 0 55%, transparent 56%),
+    radial-gradient(ellipse 120% 50% at 95% 112%, #4f8f1c 0 55%, transparent 56%),
+    linear-gradient(180deg, #2a64c9 0%, #5b95e4 35%, #9ec6f2 62%, #c6e0f7 75%);
   background-attachment: fixed;
-}
-
-/* Ventanas con el marco de Windows XP, en rosa en vez de azul */
-.window {
-  box-shadow:
-    inset -1px -1px var(--rosa-oscuro),
-    inset 1px 1px var(--rosa-borde),
-    inset -2px -2px #a8124f,
-    inset 2px 2px #ec5b98,
-    inset -3px -3px #c81d66,
-    inset 3px 3px #e64a8a;
 }
 
 .ventana-principal {
   box-shadow:
-    inset -1px -1px var(--rosa-oscuro),
-    inset 1px 1px var(--rosa-borde),
-    inset -2px -2px #a8124f,
-    inset 2px 2px #ec5b98,
-    inset -3px -3px #c81d66,
-    inset 3px 3px #e64a8a,
-    0 10px 30px rgb(140 16 72 / 0.25);
+    inset -1px -1px #00138c,
+    inset 1px 1px #0831d9,
+    inset -2px -2px #001ea0,
+    inset 2px 2px #166aee,
+    inset -3px -3px #003bda,
+    inset 3px 3px #0855dd,
+    2px 4px 12px rgb(0 0 0 / 0.35);
 }
 
-.title-bar {
-  background: linear-gradient(
-    180deg,
-    var(--rosa-claro),
-    var(--rosa) 8%,
-    #e02a7c 40%,
-    var(--rosa-vivo) 88%,
-    var(--rosa-vivo) 93%,
-    #e8357f 95%,
-    var(--rosa-borde) 96%,
-    var(--rosa-borde)
-  );
-  border-top-color: var(--rosa-borde);
-  border-left-color: var(--rosa-borde);
-  border-right-color: var(--rosa-borde);
+/* Maximizada: ocupa toda la pantalla sobre la barra de tareas, sin esquinas redondeadas */
+.ventana-principal.maximizada {
+  min-height: calc(100vh - 30px);
+  border-radius: 0;
+}
+
+.ventana-principal.maximizada > .title-bar {
+  border-radius: 0;
 }
 
 /* XP.css da a h1 y h2 un tamaño de 5rem y 2.5rem; en las barras de título
    se quiere el tamaño de una ventana normal */
 .title-bar-text {
-  font-family: "Trebuchet MS", sans-serif;
   font-size: 13px;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
-  text-shadow: 1px 1px var(--rosa-oscuro);
+  gap: 5px;
+  text-shadow: 1px 1px #0f1089;
 }
 
 .ventana-principal > .title-bar {
-  min-height: 30px;
+  min-height: 29px;
 }
 
-.ventana-principal > .title-bar .title-bar-text {
-  font-size: 14px;
-}
-
-/* Botones: los de XP, con el borde y el brillo en rosa */
-button {
-  border-color: var(--rosa-oscuro);
-  color: var(--texto);
-}
-
-button:not(:disabled):hover {
-  box-shadow:
-    inset -1px 1px #ffe3f0,
-    inset 1px 2px #ffb3d4,
-    inset -2px 2px #ff8ec0,
-    inset 2px -2px #e64a8a;
-}
-
-button:focus,
-button.focused {
-  box-shadow:
-    inset -1px 1px #ffe3f0,
-    inset 1px 2px #f7b6d2,
-    inset -2px 2px #fbd0e3,
-    inset 1px -1px #ec8ab5,
-    inset 2px -2px #ec8ab5;
-}
-
-/* Botón principal de los formularios */
-button[type="submit"] {
-  background: linear-gradient(180deg, #fff1f7, #ffc2dc 86%, #f59cc3);
-  font-weight: 700;
-}
-
-/* Campos de texto: 98/XP.css no dan estilo a los de búsqueda ni de fecha */
-input[type="text"],
-input[type="email"],
-input[type="search"],
-input[type="date"],
-select,
-textarea {
-  border: 1px solid var(--rosa-linea);
-  background-color: #fff;
-  box-sizing: border-box;
-  border-radius: 0;
-}
-
+/* XP.css no da estilo a los campos de búsqueda ni de fecha: se igualan a los de texto */
 input[type="search"],
 input[type="date"] {
   height: 23px;
   padding: 3px 4px;
+  border: 1px solid #7f9db9;
+  border-radius: 0;
+  background-color: #fff;
+  box-sizing: border-box;
   font-family: "Pixelated MS Sans Serif", Arial;
   font-size: 11px;
 }
 
-textarea {
-  box-shadow: none;
-}
-
 input:focus,
 textarea:focus {
-  outline: 1px solid var(--rosa-seleccion);
-  outline-offset: -1px;
+  outline: none;
 }
 
-select:focus {
-  background-color: var(--rosa-seleccion);
+textarea {
+  border: 1px solid #7f9db9;
 }
 
-/* Pestañas: la línea naranja de XP pasa a rosa */
-menu[role="tablist"] button {
-  border-color: var(--rosa-linea);
-  border-bottom: none;
-  padding: 2px 14px 4px;
-}
-
-menu[role="tablist"] button:hover,
-menu[role="tablist"] button[aria-selected="true"] {
-  border-top: 1px solid var(--rosa);
-  box-shadow: inset 0 2px var(--rosa-claro);
-}
-
-menu[role="tablist"] button[aria-selected="true"] {
-  font-weight: 700;
-}
-
-[role="tabpanel"] {
-  border-color: var(--rosa-linea);
-}
-
-/* Tabla con el aspecto de las listas de Windows XP (XP.css no trae tablas) */
+/* Tabla con el aspecto de la vista "Detalles" del explorador de XP (XP.css no trae tablas) */
 .sunken-panel {
-  border: 1px solid var(--rosa-linea);
+  border: 1px solid #7f9db9;
   background: #fff;
 }
 
@@ -192,52 +96,103 @@ menu[role="tablist"] button[aria-selected="true"] {
   padding: 0 8px;
   text-align: left;
   font-weight: 400;
-  color: var(--texto);
-  background: linear-gradient(180deg, #fff, #f7eef2 70%, #efe0e8);
-  border-right: 1px solid #ead2dd;
-  border-bottom: 3px solid #f3c2d7;
+  color: #000;
+  background: linear-gradient(180deg, #fff, #f6f5f0 75%, #ebeadb);
+  border-right: 1px solid #d6d2c2;
+  border-bottom: 3px solid #e2e1d3;
 }
 
 .sunken-panel tbody td {
-  padding: 4px 8px;
-  border-bottom: 1px solid #f6e8ee;
+  padding: 3px 8px;
 }
 
-.sunken-panel tbody tr:hover {
-  background-color: var(--rosa-suave);
-}
-
-.sunken-panel tbody tr.highlighted,
-.sunken-panel tbody tr.highlighted:hover {
-  background-color: var(--rosa-seleccion);
+.sunken-panel tbody tr.highlighted td {
+  background-color: #316ac5;
   color: #fff;
 }
 
+/* Color fijo: en la fila seleccionada el texto es blanco y los botones lo heredarían */
 .sunken-panel td button {
   min-height: 21px;
+  color: #000;
 }
 
-.status-bar-field {
-  color: var(--texto);
+/* Barra de tareas */
+.barra-tareas {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  background: linear-gradient(
+    180deg,
+    #3168d5 0%,
+    #4993e6 4%,
+    #2157d7 8%,
+    #2663e0 40%,
+    #245edc 88%,
+    #1941a5 100%
+  );
+  font-family: Tahoma, "Pixelated MS Sans Serif", Arial, sans-serif;
+  font-size: 11px;
+  color: #fff;
 }
 
-/* Barras de desplazamiento */
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #fbe0ec, #f5bcd5);
-  border: 1px solid var(--rosa-linea);
+.boton-inicio {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 22px 2px 14px;
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(180deg, #3c9a3c 0%, #5ec95e 8%, #3da93d 30%, #379f37 80%, #2b7f2b 100%);
+  box-shadow: inset -2px 0 3px rgb(0 0 0 / 0.25), 2px 0 3px rgb(0 0 0 / 0.2);
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 700;
+  text-shadow: 1px 1px 1px rgb(0 0 0 / 0.5);
+  user-select: none;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 160px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid #1e3f8c;
   border-radius: 3px;
+  background: linear-gradient(180deg, #4d8ff1, #3c81f3 15%, #3576ef 85%, #2a62d4);
+  color: #fff;
+  font-family: Tahoma, "Pixelated MS Sans Serif", Arial, sans-serif;
+  text-align: left;
 }
 
-::-webkit-scrollbar-track {
-  background-color: #fdf3f7;
+.tarea:not(:disabled):hover {
+  box-shadow: none;
+  background: linear-gradient(180deg, #6aa5f7, #5394f6 15%, #4a88f3 85%, #3b72de);
 }
 
-/* Flecha de los desplegables: la de XP.css es una imagen azul, esta es rosa */
-select,
-select:hover,
-select:active {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='17' viewBox='0 0 15 17'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe3f0'/%3E%3Cstop offset='1' stop-color='%23f59cc3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='.5' y='.5' width='14' height='16' rx='2' fill='url(%23g)' stroke='%23e6a3c2'/%3E%3Cpath d='M4 7l3.5 3.5L11 7' fill='none' stroke='%238c1048' stroke-width='2'/%3E%3C/svg%3E");
-  background-position: top 2px right 2px;
-  background-repeat: no-repeat;
-  background-size: 15px 17px;
+.tarea.tarea-activa {
+  background: linear-gradient(180deg, #1c4ab8, #1e52c4 15%, #2256c8 85%, #1d4fb8);
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 0.4);
+}
+
+.tarea:focus {
+  box-shadow: none;
+}
+
+.bandeja {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-left: auto;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #0c59b9, #139ee9 6%, #18b9ed 12%, #1394e5 45%, #0f8ad7 90%, #0d6fc2);
+  border-left: 1px solid #092e6d;
+  box-shadow: inset 1px 0 1px #19b9f3;
 }
