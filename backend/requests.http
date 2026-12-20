@@ -1,0 +1,160 @@
+### Comisaría 98 API · pruebas con REST Client
+### Ejecuta en orden: las peticiones con @name guardan los ids creados
+
+@baseUrl = http://localhost:3000
+
+### Health check
+GET {{baseUrl}}/api/health
+
+
+### CASOS
+
+### Listar casos
+GET {{baseUrl}}/api/casos
+
+### Filtrar casos por estado
+GET {{baseUrl}}/api/casos?estado=abierto
+
+### Crear caso
+# @name crearCaso
+POST {{baseUrl}}/api/casos
+Content-Type: application/json
+
+{
+  "codigo": "EXP-0100",
+  "titulo": "La Sombra del Faro",
+  "descripcion": "El farero de Punta Gris desaparece durante la tormenta.",
+  "ubicacion": "Faro de Punta Gris",
+  "fechaApertura": "2026-12-01",
+  "prioridad": "alta"
+}
+
+### Obtener el caso creado
+@casoId = {{crearCaso.response.body.data._id}}
+GET {{baseUrl}}/api/casos/{{casoId}}
+
+### Actualizar el caso
+PUT {{baseUrl}}/api/casos/{{casoId}}
+Content-Type: application/json
+
+{
+  "estado": "en_investigacion"
+}
+
+
+### AGENTES
+
+### Listar agentes
+GET {{baseUrl}}/api/agentes
+
+### Filtrar agentes en activo
+GET {{baseUrl}}/api/agentes?activo=true
+
+### Crear agente
+# @name crearAgente
+POST {{baseUrl}}/api/agentes
+Content-Type: application/json
+
+{
+  "placa": "AG-0100",
+  "nombre": "Marta Solís",
+  "rango": "subinspector",
+  "especialidad": "informatica",
+  "email": "marta.solis@comisaria98.es",
+  "fechaIngreso": "2021-05-03"
+}
+
+### Actualizar agente
+@agenteId = {{crearAgente.response.body.data._id}}
+PUT {{baseUrl}}/api/agentes/{{agenteId}}
+Content-Type: application/json
+
+{
+  "rango": "inspector"
+}
+
+
+### PRUEBAS
+
+### Listar pruebas (incluye los datos del caso y del agente)
+GET {{baseUrl}}/api/pruebas
+
+### Pruebas de un caso
+GET {{baseUrl}}/api/pruebas?caso={{casoId}}
+
+### Crear prueba
+# @name crearPrueba
+POST {{baseUrl}}/api/pruebas
+Content-Type: application/json
+
+{
+  "etiqueta": "PR-0100",
+  "objeto": "Linterna rota",
+  "descripcion": "Encontrada en la escalera del faro.",
+  "tipo": "objeto",
+  "ubicacion": "D-01",
+  "caso": "{{casoId}}",
+  "agente": "{{agenteId}}"
+}
+
+### Actualizar prueba
+@pruebaId = {{crearPrueba.response.body.data._id}}
+PUT {{baseUrl}}/api/pruebas/{{pruebaId}}
+Content-Type: application/json
+
+{
+  "estado": "laboratorio"
+}
+
+### 409 · No se puede borrar un caso con pruebas
+DELETE {{baseUrl}}/api/casos/{{casoId}}
+
+### Eliminar prueba
+DELETE {{baseUrl}}/api/pruebas/{{pruebaId}}
+
+### Eliminar agente (ya sin pruebas)
+DELETE {{baseUrl}}/api/agentes/{{agenteId}}
+
+### Eliminar caso (ya sin pruebas)
+DELETE {{baseUrl}}/api/casos/{{casoId}}
+
+
+### ERRORES ESPERADOS
+
+### 404 · Ruta inexistente
+GET {{baseUrl}}/api/no-existe
+
+### 400 · Id mal formado
+GET {{baseUrl}}/api/agentes/1234
+
+### 404 · Id válido pero inexistente
+GET {{baseUrl}}/api/casos/000000000000000000000000
+
+### 400 · Validación (formato de código y campos obligatorios)
+POST {{baseUrl}}/api/casos
+Content-Type: application/json
+
+{
+  "codigo": "123",
+  "prioridad": "urgente"
+}
+
+### 400 · Prueba con caso inexistente
+POST {{baseUrl}}/api/pruebas
+Content-Type: application/json
+
+{
+  "etiqueta": "PR-0101",
+  "objeto": "Guante",
+  "caso": "000000000000000000000000",
+  "agente": "000000000000000000000000"
+}
+
+### 409 · Placa duplicada
+POST {{baseUrl}}/api/agentes
+Content-Type: application/json
+
+{
+  "placa": "AG-0012",
+  "nombre": "Duplicado"
+}
