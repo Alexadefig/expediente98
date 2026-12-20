@@ -87,7 +87,8 @@ npm run dev              # http://localhost:5173
 | `backend/.env` | `MONGODB_URI` | Cadena de conexión de MongoDB Atlas |
 | `backend/.env` | `DB_NAME` | Nombre de la base de datos (`comisaria98`) |
 | `backend/.env` | `PORT` | Puerto local (3000) |
-| `frontend/.env` | `VITE_API_URL` | URL base de la API, sin `/api` ni barra final |
+| `frontend/.env` | `VITE_API_URL` | URL base de la API en local, sin `/api` ni barra final |
+| `frontend/.env.production` | `VITE_API_URL` | URL de la API desplegada. Está en el repositorio porque no es secreta y Vercel no deja guardar una variable `VITE_` como secreta |
 
 ## Endpoints
 
