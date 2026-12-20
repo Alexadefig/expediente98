@@ -60,7 +60,7 @@ Estados: **Hecho** · **En curso** · **Pendiente**
 | Probar con MongoDB Atlas real (`.env` con `MONGODB_URI` y `npm run seed`) | Pendiente |
 | Revisar y entender todo el código | Pendiente |
 | Repositorio git local con commits | Hecho |
-| Subir a GitHub | Pendiente |
+| Subir a GitHub | Hecho |
 | Desplegar backend y frontend en Vercel | Pendiente |
 | Poner las URLs en el README | Pendiente |
 | Escribir la reflexión personal en el README | Pendiente |

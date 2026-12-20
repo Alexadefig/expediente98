@@ -4,7 +4,7 @@ Mini aplicación fullstack para gestionar el departamento de investigación del 
 
 Es la PEC con IA: una app independiente del proyecto final, desarrollada con apoyo de una herramienta de IA y revisada y probada por mí.
 
-- Repositorio: `PENDIENTE: URL de GitHub`
+- Repositorio: https://github.com/Alexadefig/expediente98
 - Frontend desplegado: `PENDIENTE: URL de Vercel del frontend`
 - API desplegada: `PENDIENTE: URL de Vercel del backend`
 
