@@ -37,7 +37,7 @@ Estados: **Hecho** · **En curso** · **Pendiente**
 | Tema rosa sobre 98.css, títulos de ventana a tamaño normal e icono propio | Hecho |
 | Cambio a estilo Windows XP clásico (XP.css): escritorio, barra de tareas, minimizar y maximizar, tabla tipo explorador | Hecho |
 | `npm run lint` y `npm run build` sin errores | Hecho |
-| Prueba completa en el navegador con Atlas (crear, editar, eliminar y errores en las tres pestañas) | Pendiente |
+| Prueba completa en la web desplegada con Atlas: crear, editar y eliminar en las tres pestañas, validación, código repetido (409), email no válido, borrado bloqueado (409) y búsqueda. Hecha con clics automáticos en Edge (puppeteer) | Hecho |
 
 ## Errores encontrados al revisar el código generado
 
