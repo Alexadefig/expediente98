@@ -208,7 +208,9 @@ En la segunda revisión, al instalar el proyecto de verdad, aparecieron errores 
 - **Validación distinta en frontend y backend**: el título tenía un máximo de 100 caracteres en el modelo pero no en el formulario.
 - **Mensaje de duplicado poco claro**: decía "ya existe un registro con ese codigo" (nombre interno, sin tilde). Ahora muestra el valor repetido.
 
-`PENDIENTE: añade aquí lo que corrijas tú al probarlo en tu ordenador.`
+Al desplegar en Vercel apareció un último error:
+
+- **Error 404 al crear desde la web desplegada**: en Vercel, el valor de la variable se había pegado como `VITE_API_URL=https://...` en vez de solo la URL, así que el navegador enviaba las peticiones a una ruta de la propia web. Además, Vercel no dejaba guardar una variable `VITE_` como secreta. Se resolvió poniendo la URL en `frontend/.env.production` y borrando la variable de Vercel.
 
 ### Decisiones propias
 
@@ -242,11 +244,20 @@ Con XP.css las pestañas pasaron a ser `<button>`, lo que arregló del todo el p
 
 ## Reflexión
 
-> `PENDIENTE: esta parte tiene que estar escrita por ti, con tus palabras.` Responde a estas preguntas del enunciado:
+**¿Qué fue más rápido gracias a la IA?**
+Montar la estructura del proyecto de forma eficiente: organizar las rutas, los controladores y las conexiones entre el frontend, la API y la base de datos.
 
-- **¿Qué fue más rápido gracias a la IA?**
-- **¿Qué fue más difícil de controlar?**
-- **¿Qué errores aparecieron en el código generado?** (puedes partir de la lista de arriba)
-- **¿Qué tuviste que modificar?**
-- **¿Qué entendiste mejor al revisar el código?** Por ejemplo, cómo funciona `populate`, por qué `fetch` no lanza error con un 404, o para qué sirve el `key` en el formulario.
-- **¿Volverías a usar IA para una aplicación similar? ¿Por qué?**
+**¿Qué fue más difícil de controlar?**
+Cuando sabes lo que quieres hacer y entiendes más o menos el código, trabajar con la IA es sencillo. Pero si no lo entiendes, las cosas se complican: es difícil saber si lo que ha hecho está bien o si solo lo parece.
+
+**¿Qué errores aparecieron en el código generado?**
+El que más me marcó fue un error 404 al conectar la web con la API después de desplegar. La aplicación parecía estar bien, pero al crear un caso fallaba porque la variable de entorno de Vercel estaba mal escrita. También aparecieron otros errores que la IA no había detectado en la primera versión y que se corrigieron en la revisión (ver la lista de arriba).
+
+**¿Qué tuviste que modificar?**
+Las decisiones principales fueron mías: el objetivo de la app, la estructura con tres entidades y la estética, que fui cambiando hasta quedarme con el estilo Windows XP. La IA es muy amable y siempre intenta ayudar, pero a veces escribe más código del necesario, cuando se podría hacer lo mismo con menos.
+
+**¿Qué entendiste mejor al revisar el código?**
+`PENDIENTE`
+
+**¿Volverías a usar IA para una aplicación similar? ¿Por qué?**
+`PENDIENTE`
