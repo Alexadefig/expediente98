@@ -1,1 +1,195 @@
 @import "tailwindcss";
+
+/* Tema rosa sobre 98.css. Estas reglas no están en una capa (@layer), así que
+   ganan a las de 98.css sin necesidad de !important. */
+:root {
+  --rosa-escritorio: #f6cfe0;
+  --rosa-cara: #f4e3eb; /* fondo de ventanas y botones (en 98.css, "silver") */
+  --rosa-luz: #fff8fb;
+  --rosa-medio: #e9c9d7;
+  --rosa-sombra: #b98aa0;
+  --rosa-borde: #4a2233;
+  --rosa-fuerte: #c2185b;
+  --rosa-claro: #f48fb1;
+  --rosa-seleccion: #d63f7c;
+
+  /* Relieve de Windows 98 con los tonos rosas */
+  --relieve-saliente: inset -1px -1px var(--rosa-borde), inset 1px 1px var(--rosa-luz),
+    inset -2px -2px var(--rosa-sombra), inset 2px 2px var(--rosa-medio);
+  --relieve-ventana: inset -1px -1px var(--rosa-borde), inset 1px 1px var(--rosa-medio),
+    inset -2px -2px var(--rosa-sombra), inset 2px 2px var(--rosa-luz);
+  --relieve-hundido: inset -1px -1px var(--rosa-luz), inset 1px 1px var(--rosa-sombra),
+    inset -2px -2px var(--rosa-medio), inset 2px 2px var(--rosa-borde);
+}
+
+::selection {
+  background: var(--rosa-seleccion);
+  color: #fff;
+}
+
+/* Escritorio con un punteado suave */
+.escritorio {
+  background-color: var(--rosa-escritorio);
+  background-image: radial-gradient(#eab3cb 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.window {
+  background: var(--rosa-cara);
+  box-shadow: var(--relieve-ventana);
+}
+
+/* Sombra que da profundidad a la ventana principal sobre el escritorio */
+.ventana-principal {
+  box-shadow: var(--relieve-ventana), 6px 6px 0 rgb(74 34 51 / 0.18);
+}
+
+.title-bar {
+  background: linear-gradient(90deg, var(--rosa-fuerte), var(--rosa-claro));
+  padding: 4px 4px 4px 5px;
+}
+
+/* 98.css da a h1 y h2 un tamaño de 5rem y 2.5rem; en las barras de título
+   se quiere el tamaño de una ventana normal */
+.title-bar-text {
+  font-size: 12px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-shadow: 1px 1px 0 rgb(74 34 51 / 0.35);
+}
+
+.ventana-principal > .title-bar .title-bar-text {
+  font-size: 13px;
+}
+
+button,
+input[type="submit"],
+input[type="reset"] {
+  background: var(--rosa-cara);
+  box-shadow: var(--relieve-saliente);
+}
+
+button:not(:disabled):active {
+  box-shadow: var(--relieve-hundido);
+}
+
+button:not(:disabled):hover {
+  background: #fbeef4;
+}
+
+button:focus-visible {
+  outline: 1px dotted var(--rosa-borde);
+  outline-offset: -4px;
+}
+
+/* Botón principal de los formularios */
+button[type="submit"] {
+  background: var(--rosa-claro);
+  color: transparent;
+  text-shadow: 0 0 #3a1024;
+  font-weight: 700;
+}
+
+button[type="submit"]:not(:disabled):hover {
+  background: #f7a8c4;
+}
+
+/* Campos: 98.css no da estilo a los de fecha */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="date"],
+select,
+textarea {
+  background-color: #fff;
+  box-shadow: var(--relieve-hundido);
+}
+
+input[type="date"] {
+  box-sizing: border-box;
+  height: 21px;
+  padding: 3px 4px;
+  font-family: "Pixelated MS Sans Serif", Arial;
+  font-size: 11px;
+}
+
+select:focus {
+  background-color: var(--rosa-seleccion);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+  outline: 1px solid var(--rosa-seleccion);
+  outline-offset: -3px;
+}
+
+/* Pestañas */
+menu[role="tablist"] > li {
+  background: #ead2dd;
+  box-shadow: inset -1px 0 var(--rosa-borde), inset 1px 1px var(--rosa-medio),
+    inset -2px 0 var(--rosa-sombra), inset 2px 2px var(--rosa-luz);
+  cursor: pointer;
+}
+
+menu[role="tablist"] > li[aria-selected="true"] {
+  background-color: var(--rosa-cara);
+}
+
+menu[role="tablist"] > li[aria-selected="true"] > a {
+  font-weight: 700;
+}
+
+menu[role="tablist"] > li > a {
+  color: var(--rosa-borde);
+  padding: 0 4px;
+}
+
+/* Tabla */
+.sunken-panel {
+  box-shadow: var(--relieve-hundido);
+}
+
+table > thead > tr > * {
+  background: var(--rosa-cara);
+  box-shadow: var(--relieve-saliente);
+  height: 20px;
+  font-weight: 700;
+}
+
+table > tbody > tr:nth-child(even) {
+  background-color: #fdf3f7;
+}
+
+table.interactive > tbody > tr:hover {
+  background-color: #fbe0ec;
+}
+
+table > tbody > tr.highlighted,
+table.interactive > tbody > tr.highlighted:hover {
+  background-color: var(--rosa-seleccion);
+  color: #fff;
+}
+
+table > tbody td {
+  padding: 3px 6px;
+}
+
+.status-bar-field {
+  box-shadow: inset -1px -1px var(--rosa-luz), inset 1px 1px var(--rosa-sombra);
+  color: var(--rosa-borde);
+}
+
+/* Barras de desplazamiento */
+::-webkit-scrollbar-thumb {
+  background-color: var(--rosa-cara);
+  box-shadow: var(--relieve-saliente);
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f7e8ef;
+}

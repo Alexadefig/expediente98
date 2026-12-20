@@ -5,7 +5,7 @@ Mini aplicación fullstack para gestionar el departamento de investigación del 
 Es la PEC con IA: una app independiente del proyecto final, desarrollada con apoyo de una herramienta de IA y revisada y probada por mí.
 
 - Repositorio: https://github.com/Alexadefig/expediente98
-- Frontend desplegado: `PENDIENTE: URL de Vercel del frontend`
+- Frontend desplegado: https://expediente98-web.vercel.app
 - API desplegada: https://expediente98.vercel.app (por ejemplo, https://expediente98.vercel.app/api/casos)
 
 ## Funcionalidades
@@ -192,6 +192,7 @@ En la segunda revisión, al instalar el proyecto de verdad, aparecieron errores 
 - Tres entidades relacionadas en lugar de una sola, para practicar referencias entre colecciones.
 - Un CRUD genérico en backend y frontend para no repetir el mismo código tres veces.
 - Prohibir el borrado de casos y agentes con pruebas en vez de borrar en cascada.
+- Cambiar el aspecto a un tema rosa propio sobre 98.css: 98.css da a los `h1` y `h2` un tamaño de `5rem` y `2.5rem`, y las barras de título salían enormes.
 
 ## Reflexión
 

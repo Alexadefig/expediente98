@@ -34,6 +34,7 @@ Estados: **Hecho** · **En curso** · **Pendiente**
 | Pestañas Casos / Agentes / Almacén de pruebas | Hecho |
 | Selects de caso y agente en el formulario de pruebas | Hecho |
 | Búsqueda en el listado | Hecho |
+| Tema rosa sobre 98.css, títulos de ventana a tamaño normal e icono propio | Hecho |
 | `npm run lint` y `npm run build` sin errores | Hecho |
 | Prueba completa en el navegador con Atlas (crear, editar, eliminar y errores en las tres pestañas) | Pendiente |
 
@@ -62,6 +63,6 @@ Estados: **Hecho** · **En curso** · **Pendiente**
 | Repositorio git local con commits | Hecho |
 | Subir a GitHub | Hecho |
 | Desplegar el backend en Vercel y probar crear, editar, borrar y el 409 en producción | Hecho |
-| Desplegar el frontend en Vercel | Pendiente |
-| Poner las URLs en el README | Pendiente |
+| Desplegar el frontend en Vercel | Hecho |
+| Poner las URLs en el README | Hecho |
 | Escribir la reflexión personal en el README | Pendiente |

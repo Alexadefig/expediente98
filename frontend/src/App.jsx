@@ -15,10 +15,13 @@ function App() {
   const { Pagina } = PESTANAS.find((pestana) => pestana.id === activa);
 
   return (
-    <div className="min-h-screen bg-[#008080] p-4 sm:p-6">
-      <div className="window mx-auto max-w-7xl">
+    <div className="escritorio min-h-screen p-4 sm:p-8">
+      <div className="window ventana-principal mx-auto max-w-7xl">
         <div className="title-bar">
-          <h1 className="title-bar-text">Comisaría 98 - Gestión del departamento</h1>
+          <h1 className="title-bar-text">
+            <img src="/favicon.svg" alt="" width="16" height="16" />
+            Comisaría 98 - Gestión del departamento
+          </h1>
         </div>
 
         <div className="window-body">
@@ -41,7 +44,7 @@ function App() {
           </menu>
 
           <div className="window" role="tabpanel">
-            <div className="window-body bg-[#c0c0c0]">
+            <div className="window-body">
               <Pagina onAviso={setAviso} />
             </div>
           </div>
